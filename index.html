@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteShrink - Lossless File Compression</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">ByteShrink</h1>
+            <p class="subtitle">Fast, elegant and lossless file compression using Huffman Encoding</p>
+        </header>
+
+        <!-- Step 1: Select Your File -->
+        <div class="card" id="step-file">
+            <span class="step-badge">01</span>
+            <h2 class="card-title">Select Your File</h2>
+            <p class="card-subtitle">Upload a file to begin compression or decompression.</p>
+
+            <div class="icon-wrapper">
+                <!-- SVG Document Icon -->
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <line x1="10" y1="9" x2="8" y2="9" />
+                </svg>
+            </div>
+
+            <div class="file-upload-container">
+                <label class="file-label" id="file-input-wrapper">
+                    <input type="file" id="file-input" class="file-input">
+                    <span class="file-button-dummy">Choose file</span>
+                    <span class="file-name" id="file-name-text">No file chosen</span>
+                </label>
+                <button class="btn btn-blue" id="upload-btn">Upload File</button>
+            </div>
+            <p class="help-text">Supports .txt files only</p>
+        </div>
+
+        <!-- Step 2: Choose Operation -->
+        <div class="card hidden" id="step-operation">
+            <span class="step-badge">02</span>
+            <h2 class="card-title">Choose Operation</h2>
+            <p class="card-subtitle">Select what you'd like to do with your file.</p>
+
+            <div class="icon-wrapper">
+                <!-- SVG Gear Icon -->
+                <svg class="icon" id="gear-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-teal" id="compress-btn" disabled>Compress</button>
+                <button class="btn btn-gray" id="decompress-btn" disabled>Decompress</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Download Output -->
+        <div class="card hidden" id="step-output">
+            <span class="step-badge">03</span>
+            <h2 class="card-title">Download Output</h2>
+            <p class="card-subtitle" id="output-status">Sit back while ByteShrink prepares your file.</p>
+
+            <div class="loading-wrapper" id="loading-container">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <div class="download-container hidden" id="download-container">
+                <button class="btn btn-green" id="download-btn-action">
+                    <!-- SVG Download Icon -->
+                    <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Download File
+                </button>
+                <div class="stats-box" id="stats-box">
+                    <!-- Stats will be inserted here dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Actions -->
+        <div class="bottom-actions">
+            <button class="btn btn-black" id="start-over-btn">Start Over</button>
+            <div class="info-footer">
+                <span>Learn more about Huffman Compression</span>
+                <button class="btn-text" id="read-more-btn">Read More</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Info -->
+    <div class="modal-overlay hidden" id="info-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Huffman Encoding Explanation</h2>
+                <button class="close-btn" id="close-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Huffman Coding</strong> is a popular algorithm used for lossless data compression. It assigns
+                    variable-length codes to input characters, with shorter codes assigned to more frequent characters.
+                </p>
+
+                <h3>How It Works:</h3>
+                <ol>
+                    <li><strong>Frequency Count:</strong> The text is scanned to count the frequency of occurrence of
+                        each character.</li>
+                    <li><strong>Build Leaf Nodes:</strong> A leaf node is created for each character with its frequency.
+                    </li>
+                    <li><strong>Build Tree (Min-Heap):</strong> All leaf nodes are pushed into a priority queue
+                        (Min-Heap). The two nodes with the lowest frequencies are popped, merged into a new node (with
+                        count equal to their sum), and pushed back. This is repeated until only one root node remains.
+                    </li>
+                    <li><strong>Generate Codes:</strong> Traversal from root to leaves generates prefix codes: going
+                        left appends <code>0</code> and going right appends <code>1</code>.</li>
+                    <li><strong>Serialization:</strong> The code table is appended as metadata headers in the output,
+                        followed by the packed bits matching the original file contents.</li>
+                </ol>
+
+                <p>This lossless compression technique is widely used in formats like ZIP, GZIP, and JPEG.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

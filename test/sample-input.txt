@@ -1,0 +1,3 @@
+Hello world I am udayan
+This is a temporary test file for compression.
+Use it to verify the encoder/decoder or the upload flow.
